@@ -1,0 +1,43 @@
+window.QUIZ = {
+  id: "file-handling",
+  questions: [
+    { id: "fh-1", type: "mcq", question: "Which mode keeps the old data and always writes at the end of the file?",
+      options: ["\"w\"", "\"r+\"", "\"a\"", "\"w+\""], answer: 2,
+      why: "\"a\" appends. \"w\" and \"w+\" erase the file first, and \"r+\" starts at the beginning." },
+    { id: "fh-2", type: "mcq", question: "What does f.readlines() return?",
+      options: ["One string", "A list of strings", "A tuple of strings", "The number of lines"], answer: 1,
+      why: "readlines() gives a list with one string per line. read() gives one single string." },
+    { id: "fh-3", type: "mcq", question: "Why is newline=\"\" used when opening a CSV file for writing?",
+      options: ["To add a heading row", "To erase old data", "To avoid blank rows between records", "To separate values with spaces"], answer: 2,
+      why: "Without it, Windows adds an extra line ending after each record, which shows up as blank rows." },
+    { id: "fh-4", type: "mcq", question: "A loop keeps calling pickle.load(f). What happens after the last record is read?",
+      options: ["It returns None", "It returns an empty list", "It raises EOFError", "It starts from the first record again"], answer: 2,
+      why: "That is why binary file loops are written inside try, with except EOFError to stop." },
+
+    { id: "fh-5", type: "output", question: "Predict the output.",
+      code: "f = open(\"a.txt\", \"w\")\nf.write(\"Board\\nExam\\n\")\nf.close()\nf = open(\"a.txt\", \"r\")\ndata = f.read()\nprint(len(data))\nf.close()", answer: "11",
+      why: "Board is 5 characters and Exam is 4. Each \\n counts as one more character." },
+    { id: "fh-6", type: "output", question: "Predict the output.",
+      code: "with open(\"b.txt\", \"w\") as f:\n    f.write(\"PYTHON\")\nwith open(\"b.txt\", \"r\") as f:\n    f.seek(2)\n    print(f.read(3))\n    print(f.tell())", answer: "THO\n5",
+      why: "seek(2) moves the pointer to T. Reading three characters moves it on to position 5." },
+    { id: "fh-7", type: "output", question: "Predict the output.",
+      code: "with open(\"c.txt\", \"w\") as f:\n    f.writelines([\"One\", \"Two\", \"Three\"])\nwith open(\"c.txt\", \"r\") as f:\n    print(len(f.readlines()))", answer: "1",
+      why: "writelines() does not add \\n. The file holds OneTwoThree, which is a single line." },
+    { id: "fh-8", type: "output", question: "Predict the output.",
+      code: "import csv\nwith open(\"d.csv\", \"w\", newline=\"\") as f:\n    w = csv.writer(f)\n    w.writerow([\"Roll\", \"Marks\"])\n    w.writerow([1, 45])\nwith open(\"d.csv\", \"r\") as f:\n    for row in csv.reader(f):\n        print(row)", answer: "['Roll', 'Marks']\n['1', '45']",
+      why: "reader() gives each row as a list of strings, even when numbers were written." },
+
+    { id: "fh-9", type: "error", question: "This should add a new line to an existing file.",
+      code: "f = open(\"notes.txt\", \"r\")\nf.write(\"Revise stacks\\n\")\nf.close()", answer: 1, fix: "f = open(\"notes.txt\", \"a\")",
+      why: "Mode \"r\" only allows reading. Use \"a\" to add data and keep what is already there." },
+    { id: "fh-10", type: "error", question: "This should store a record in a binary file.",
+      code: "import pickle\nf = open(\"stu.dat\", \"w\")\npickle.dump([1, \"Anu\", 92], f)\nf.close()", answer: 2, fix: "f = open(\"stu.dat\", \"wb\")",
+      why: "pickle writes bytes, so the file must be opened in a binary mode." },
+    { id: "fh-11", type: "error", question: "This should store the mark 95 in a text file.",
+      code: "f = open(\"marks.txt\", \"w\")\nf.write(95)\nf.close()", answer: 2, fix: "f.write(str(95))",
+      why: "write() accepts only a string. Convert numbers with str() first." },
+    { id: "fh-12", type: "error", question: "This should display every row of a CSV file.",
+      code: "import csv\nwith open(\"d.csv\", \"r\") as f:\n    r = csv.read(f)\n    for row in r:\n        print(row)", answer: 3, fix: "    r = csv.reader(f)",
+      why: "The csv module has reader(), not read(). read() belongs to text file objects." }
+  ]
+};

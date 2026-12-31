@@ -1,0 +1,43 @@
+window.QUIZ = {
+  id: "xi-revision",
+  questions: [
+    { id: "xi-1", type: "mcq", question: "What is the value of 2 ** 3 ** 2?",
+      options: ["64", "512", "36", "12"], answer: 1,
+      why: "** works from right to left. 3 ** 2 is 9, then 2 ** 9 is 512." },
+    { id: "xi-2", type: "mcq", question: "Which of these can NOT be changed after it is created?",
+      options: ["A list", "A dictionary", "A tuple", "A list of lists"], answer: 2,
+      why: "Tuples are immutable. Lists and dictionaries are mutable." },
+    { id: "xi-3", type: "mcq", question: "Which values can random.randint(2, 5) return?",
+      options: ["2, 3, 4", "3, 4", "3, 4, 5", "2, 3, 4, 5"], answer: 3,
+      why: "randint() includes both ends. randrange(2, 5) would leave out 5." },
+    { id: "xi-4", type: "mcq", question: "What does this code display?", code: "t = (5)\nprint(type(t))",
+      options: ["<class 'tuple'>", "<class 'int'>", "<class 'list'>", "Error"], answer: 1,
+      why: "Brackets alone do not make a tuple. A one-element tuple needs a comma: (5,)." },
+
+    { id: "xi-5", type: "output", question: "Predict the output.",
+      code: "s = \"COMPUTER\"\nprint(s[1:6:2])\nprint(s[::-1][:3])", answer: "OPT\nRET",
+      why: "s[1:6:2] takes indices 1, 3 and 5. The second line reverses the string first, then takes three characters." },
+    { id: "xi-6", type: "output", question: "Predict the output.",
+      code: "a = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nprint(a)\nprint(c)", answer: "[1, 2, 3, 4]\n[1, 2, 3]",
+      why: "b is another name for the same list, so a changes too. a[:] made a separate copy, so c does not." },
+    { id: "xi-7", type: "output", question: "Predict the output.",
+      code: "d = {\"a\": 1, \"b\": 2}\nd[\"a\"] += 5\nd[\"c\"] = d.get(\"b\") * 2\nfor k in d:\n    print(k, d[k], end=\"#\")", answer: "a 6#b 2#c 4#",
+      why: "end=\"#\" replaces the newline, so everything stays on one line. The loop variable k holds the key." },
+    { id: "xi-8", type: "output", question: "Predict the output.",
+      code: "n = 472\ns = 0\nwhile n > 0:\n    s += n % 10\n    n //= 10\nprint(s, n)", answer: "13 0",
+      why: "The loop adds the digits 2, 7 and 4. It stops only when n becomes 0." },
+
+    { id: "xi-9", type: "error", question: "This should display Board.",
+      code: "s = \"board\"\ns[0] = \"B\"\nprint(s)", answer: 2, fix: "s = \"B\" + s[1:]",
+      why: "Strings are immutable, so s[0] = \"B\" gives a TypeError. Build a new string instead." },
+    { id: "xi-10", type: "error", question: "This should check whether n is even.",
+      code: "n = 14\nif n % 2 = 0:\n    print(\"Even\")\nelse:\n    print(\"Odd\")", answer: 2, fix: "if n % 2 == 0:",
+      why: "= assigns a value and == compares two values. A condition needs ==." },
+    { id: "xi-11", type: "error", question: "This should add 40 to the marks and display the total.",
+      code: "marks = (10, 20, 30)\nmarks.append(40)\nprint(sum(marks))", answer: 2, fix: "marks = marks + (40,)",
+      why: "A tuple has no append(). Join another tuple to it, and remember the comma in (40,)." },
+    { id: "xi-12", type: "error", question: "This should display the Physics mark.",
+      code: "marks = {\"Physics\": 88, \"CS\": 95}\nfor sub in marks:\n    print(sub)\nprint(marks[\"physics\"])", answer: 4, fix: "print(marks[\"Physics\"])",
+      why: "Dictionary keys are case-sensitive. \"physics\" is not a key here, so Python raises a KeyError." }
+  ]
+};

@@ -1,0 +1,43 @@
+window.QUIZ = {
+  id: "stacks-mysql",
+  questions: [
+    { id: "sm-1", type: "mcq", question: "In which order does a stack give back its elements?",
+      options: ["First In First Out", "Last In First Out", "Smallest first", "Any order"], answer: 1,
+      why: "The element pushed last is on top, so it is popped first." },
+    { id: "sm-2", type: "mcq", question: "S is an empty list. What does S.pop() do?",
+      options: ["Returns None", "Returns 0", "Raises IndexError", "Raises KeyError"], answer: 2,
+      why: "Popping an empty stack is called underflow. Check that the stack is not empty first." },
+    { id: "sm-3", type: "mcq", question: "Which method saves the change made by an INSERT query permanently?",
+      options: ["execute()", "commit()", "fetchall()", "cursor()"], answer: 1,
+      why: "execute() runs the query, but the change is saved only after commit() on the connection." },
+    { id: "sm-4", type: "mcq", question: "What does fetchone() return when no rows are left?",
+      options: ["None", "0", "[]", "False"], answer: 0,
+      why: "fetchone() returns None. fetchall() would return an empty list." },
+
+    { id: "sm-5", type: "output", question: "Predict the output.",
+      code: "S = []\nfor x in [5, 10, 15]:\n    S.append(x)\nS.pop()\nS.append(20)\nprint(S)\nprint(S[-1])", answer: "[5, 10, 20]\n20",
+      why: "pop() removes 15, the last value pushed. 20 takes its place on top." },
+    { id: "sm-6", type: "output", question: "Predict the output.",
+      code: "S = [3, 6, 9, 12]\nwhile S != []:\n    x = S.pop()\n    if x % 2 == 0:\n        print(x, end=\" \")", answer: "12 6",
+      why: "Values come out as 12, 9, 6, 3. Only the even ones are displayed." },
+    { id: "sm-7", type: "output", question: "The table STUDENT has 5 rows. Predict the output.",
+      code: "cur.execute(\"SELECT * FROM STUDENT\")\nrow = cur.fetchone()\ndata = cur.fetchall()\nprint(len(data))", answer: "4",
+      why: "fetchone() has already taken the first row. fetchall() returns only the rows that remain." },
+    { id: "sm-8", type: "output", question: "Predict the output.",
+      code: "q = \"SELECT * FROM emp WHERE city = '%s' AND salary > %s\" % (\"Chennai\", 30000)\nprint(q)", answer: "SELECT * FROM emp WHERE city = 'Chennai' AND salary > 30000",
+      why: "Each %s is replaced in order. The text value needs quotes inside the query and the number does not." },
+
+    { id: "sm-9", type: "error", question: "Pop() should remove the top element of the stack.",
+      code: "def Pop(S):\n    if S == []:\n        print(\"Underflow\")\n    else:\n        return S.pop(0)", answer: 5, fix: "        return S.pop()",
+      why: "pop(0) removes the bottom element, which was pushed first. The top is at the end of the list." },
+    { id: "sm-10", type: "error", question: "This should display the top element without removing it.",
+      code: "S = [4, 8, 12]\ntop = S[len(S)]\nprint(top)", answer: 2, fix: "top = S[len(S) - 1]",
+      why: "The last index is one less than the length. S[len(S)] raises an IndexError." },
+    { id: "sm-11", type: "error", question: "This should run a query and collect all the rows.",
+      code: "import mysql.connector\ncon = mysql.connector.connect(host=\"localhost\", user=\"root\", password=\"tiger\", database=\"school\")\ncur = con.cursor\ncur.execute(\"SELECT * FROM emp\")\ndata = cur.fetchall()", answer: 3, fix: "cur = con.cursor()",
+      why: "Without the brackets, the method is never called and cur is not a cursor object." },
+    { id: "sm-12", type: "error", question: "con is the connection and cur is the cursor. This should add a record.",
+      code: "q = \"INSERT INTO emp VALUES (%s, %s)\"\ncur.execute(q, (1, \"Anu\"))\ncur.commit()\nprint(\"Record added\")", answer: 3, fix: "con.commit()",
+      why: "commit() belongs to the connection object, not to the cursor." }
+  ]
+};

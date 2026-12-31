@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Class XI Python that boards still test | Dry Run</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">&gt;&gt;&gt; Dry Run</a>
+  <nav aria-label="Posts">
+    <a href="xi-revision.html" aria-current="page">XI revision</a>
+    <a href="functions-exceptions.html">Functions</a>
+    <a href="file-handling.html">Files</a>
+    <a href="stacks-mysql.html">Stacks and MySQL</a>
+  </nav>
+</div></header>
+
+<main>
+<article class="wrap">
+  <h1>The Class XI Python that boards still test</h1>
+  <p class="lead">Class XI Python is part of the Class XII syllabus, so revise it first.</p>
+  <p class="meta">31 December 2026. <a href="#practice">Go straight to the quiz</a></p>
+
+  <h2>Which operator goes first?</h2>
+  <p>Work this out on paper before you open the answer.</p>
+<pre><code class="py">print(10 - 2 ** 2 * 2 + 9 // 2)</code></pre>
+  <details><summary>Show the steps</summary>
+    <p><code>2 ** 2</code> is 4. Then <code>4 * 2</code> is 8 and <code>9 // 2</code> is 4. Finally <code>10 - 8 + 4</code> is <strong>6</strong>.</p>
+  </details>
+  <div class="table"><table>
+    <tr><th>Order</th><th>Operators</th></tr>
+    <tr><td>1</td><td><code>**</code> (right to left)</td></tr>
+    <tr><td>2</td><td><code>*</code> <code>/</code> <code>//</code> <code>%</code></td></tr>
+    <tr><td>3</td><td><code>+</code> <code>-</code></td></tr>
+    <tr><td>4</td><td><code>==</code> <code>!=</code> <code>&lt;</code> <code>&gt;</code> <code>in</code></td></tr>
+    <tr><td>5</td><td><code>not</code>, then <code>and</code>, then <code>or</code></td></tr>
+  </table></div>
+  <div class="note tip"><b>Exam tip</b>Write one step per line in the exam. It is easier to check, and the examiner can follow your method.</div>
+
+  <h2>Slicing: start, stop, step</h2>
+<pre><code class="py">s = "COMPUTER"
+print(s[0:4])      # COMP, stop index is not included
+print(s[-3:])      # TER, last three characters
+print(s[::-1])     # RETUPMOC, reversed</code></pre>
+  <p>Slicing works the same way on strings, lists and tuples. A slice never gives an index error, but a single index such as <code>s[20]</code> does.</p>
+
+  <h2>What can change and what cannot</h2>
+  <div class="table"><table>
+    <tr><th>Type</th><th>Written as</th><th>Can it change?</th></tr>
+    <tr><td>String</td><td><code>"abc"</code></td><td>No</td></tr>
+    <tr><td>Tuple</td><td><code>(1, 2)</code></td><td>No</td></tr>
+    <tr><td>List</td><td><code>[1, 2]</code></td><td>Yes</td></tr>
+    <tr><td>Dictionary</td><td><code>{"a": 1}</code></td><td>Yes (keys must be immutable)</td></tr>
+  </table></div>
+  <div class="note mistake"><b>Common mistake</b><code>b = a</code> does not copy a list. Both names refer to the same list, so a change through <code>b</code> also shows in <code>a</code>.</div>
+  <div class="note good"><b>Correct pattern</b>Use <code>b = a[:]</code> or <code>b = list(a)</code> when you need a separate copy.</div>
+
+  <h2>Counting with a dictionary</h2>
+  <p>How would you count each letter of a word without writing 26 variables? Use the letter as the key.</p>
+<pre><code class="py">word = "banana"
+count = {}
+for ch in word:
+    count[ch] = count.get(ch, 0) + 1
+print(count)</code></pre>
+<pre class="out">{'b': 1, 'a': 3, 'n': 2}</pre>
+  <div class="note concept"><b>Concept</b><code>get(ch, 0)</code> returns 0 when the key is not there yet, so the first letter does not raise a KeyError.</div>
+</article>
+
+<div class="quizband" id="practice"><div class="wrap">
+  <h2>Practice quiz</h2>
+  <p>Answer without running the code. Each question gives an explanation once you check it.</p>
+  <div id="quiz"></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><a href="functions-exceptions.html">Next: Functions and exceptions</a><p>Heartfulness International School, Omega Branch (Chennai – 600 128). Computer Science 083, 2026–2027.</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../quizzes/xi-revision.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

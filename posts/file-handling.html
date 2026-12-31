@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text, binary and CSV files side by side | Dry Run</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">&gt;&gt;&gt; Dry Run</a>
+  <nav aria-label="Posts">
+    <a href="xi-revision.html">XI revision</a>
+    <a href="functions-exceptions.html">Functions</a>
+    <a href="file-handling.html" aria-current="page">Files</a>
+    <a href="stacks-mysql.html">Stacks and MySQL</a>
+  </nav>
+</div></header>
+
+<main>
+<article class="wrap">
+  <h1>Text, binary and CSV files side by side</h1>
+  <p class="lead">Variables are lost when a program ends. Files keep the data.</p>
+  <p class="meta">31 December 2026. <a href="#practice">Go straight to the quiz</a></p>
+
+  <h2>Three kinds of file</h2>
+  <div class="table"><table>
+    <tr><th></th><th>Text</th><th>Binary</th><th>CSV</th></tr>
+    <tr><td>Module</td><td>None</td><td><code>pickle</code></td><td><code>csv</code></td></tr>
+    <tr><td>Write with</td><td><code>write()</code>, <code>writelines()</code></td><td><code>dump()</code></td><td><code>writerow()</code>, <code>writerows()</code></td></tr>
+    <tr><td>Read with</td><td><code>read()</code>, <code>readline()</code>, <code>readlines()</code></td><td><code>load()</code></td><td><code>reader()</code></td></tr>
+    <tr><td>You get back</td><td>Strings</td><td>The original object</td><td>Lists of strings</td></tr>
+  </table></div>
+
+  <h2>Choose the mode first</h2>
+  <div class="table"><table>
+    <tr><th>Mode</th><th>If the file is missing</th><th>Old data</th><th>Pointer starts</th></tr>
+    <tr><td><code>r</code>, <code>r+</code></td><td>FileNotFoundError</td><td>Kept</td><td>Beginning</td></tr>
+    <tr><td><code>w</code>, <code>w+</code></td><td>Creates it</td><td>Erased</td><td>Beginning</td></tr>
+    <tr><td><code>a</code>, <code>a+</code></td><td>Creates it</td><td>Kept</td><td>End</td></tr>
+  </table></div>
+  <p>The <code>+</code> allows both reading and writing. Add <code>b</code> for binary files: <code>rb</code>, <code>wb</code>, <code>ab</code>, <code>rb+</code>.</p>
+  <div class="note mistake"><b>Common mistake</b>Opening a file in <code>w</code> mode to add one record. The old records are erased as soon as the file opens.</div>
+
+  <h2>Text file: count the lines that start with T</h2>
+<pre><code class="py">def countT():
+    c = 0
+    with open("story.txt", "r") as f:
+        for line in f:
+            if line[0] == "T":
+                c = c + 1
+    print("Lines starting with T:", c)</code></pre>
+  <div class="note tip"><b>Exam tip</b>Read the question for the unit it asks about. Use <code>read()</code> for characters, <code>read().split()</code> for words and <code>readlines()</code> for lines.</div>
+
+  <h2>Binary file: search for a record</h2>
+  <p>We do not know how many records there are, so we keep loading until Python reports the end of the file.</p>
+<pre><code class="py">import pickle
+def search(roll):
+    found = False
+    f = open("student.dat", "rb")
+    try:
+        while True:
+            rec = pickle.load(f)      # [roll, name, marks]
+            if rec[0] == roll:
+                print(rec)
+                found = True
+    except EOFError:
+        f.close()
+    if found == False:
+        print("Record not found")</code></pre>
+  <div class="note concept"><b>Concept</b>EOFError is expected here. It is the signal that every record has been read.</div>
+
+  <h2>CSV file: names of students above 75</h2>
+<pre><code class="py">import csv
+def toppers():
+    with open("marks.csv", "r") as f:
+        for row in csv.reader(f):     # ['1', 'Anu', '92']
+            if int(row[2]) > 75:
+                print(row[1])</code></pre>
+  <div class="note good"><b>Correct pattern</b>CSV values come back as strings. Convert with <code>int()</code> or <code>float()</code> before comparing. If the file has a heading row, skip it first.</div>
+</article>
+
+<div class="quizband" id="practice"><div class="wrap">
+  <h2>Practice quiz</h2>
+  <p>Answer without running the code. Each question gives an explanation once you check it.</p>
+  <div id="quiz"></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><a href="stacks-mysql.html">Next: Stacks and Python-MySQL</a><p>Heartfulness International School, Omega Branch (Chennai – 600 128). Computer Science 083, 2026–2027.</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../quizzes/file-handling.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

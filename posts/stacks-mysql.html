@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacks and Python-MySQL: two sure patterns | Dry Run</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">&gt;&gt;&gt; Dry Run</a>
+  <nav aria-label="Posts">
+    <a href="xi-revision.html">XI revision</a>
+    <a href="functions-exceptions.html">Functions</a>
+    <a href="file-handling.html">Files</a>
+    <a href="stacks-mysql.html" aria-current="page">Stacks and MySQL</a>
+  </nav>
+</div></header>
+
+<main>
+<article class="wrap">
+  <h1>Stacks and Python-MySQL: two sure patterns</h1>
+  <p class="lead">Both topics follow a fixed pattern. Learn it once and change only the details.</p>
+  <p class="meta">31 December 2026. <a href="#practice">Go straight to the quiz</a></p>
+
+  <h2>Which plate comes off first?</h2>
+  <p>In a pile of plates, the last one placed is the first one taken. That is a stack: Last In, First Out (LIFO). In Python we use a list, and the end of the list is the top.</p>
+  <div class="table"><table>
+    <tr><th>Operation</th><th>Code</th><th>Stack after it</th></tr>
+    <tr><td>Start</td><td><code>S = []</code></td><td><code>[]</code></td></tr>
+    <tr><td>Push 10</td><td><code>S.append(10)</code></td><td><code>[10]</code></td></tr>
+    <tr><td>Push 20</td><td><code>S.append(20)</code></td><td><code>[10, 20]</code></td></tr>
+    <tr><td>Pop</td><td><code>S.pop()</code></td><td><code>[10]</code></td></tr>
+  </table></div>
+
+  <h2>The board-style stack program</h2>
+  <p>Push the names of employees who earn more than 50000, then pop and display them.</p>
+<pre><code class="py">def Push(emp, S):
+    for name in emp:
+        if emp[name] > 50000:
+            S.append(name)
+
+def Pop(S):
+    if S == []:
+        print("Underflow")
+    else:
+        print(S.pop())
+
+emp = {"Anu": 62000, "Ravi": 45000, "Meena": 71000}
+S = []
+Push(emp, S)
+Pop(S)
+Pop(S)
+Pop(S)</code></pre>
+<pre class="out">Meena
+Anu
+Underflow</pre>
+  <div class="note tip"><b>Exam tip</b>Always check for an empty stack before <code>pop()</code>. Questions often ask for this check.</div>
+
+  <h2>Python-MySQL: the same steps every time</h2>
+  <div class="table"><table>
+    <tr><th>Step</th><th>Code</th></tr>
+    <tr><td>1. Import</td><td><code>import mysql.connector</code></td></tr>
+    <tr><td>2. Connect</td><td><code>con = mysql.connector.connect(...)</code></td></tr>
+    <tr><td>3. Create a cursor</td><td><code>cur = con.cursor()</code></td></tr>
+    <tr><td>4. Run the query</td><td><code>cur.execute(query)</code></td></tr>
+    <tr><td>5. Save or fetch</td><td><code>con.commit()</code> or <code>cur.fetchall()</code></td></tr>
+    <tr><td>6. Close</td><td><code>con.close()</code></td></tr>
+  </table></div>
+
+  <h3>Display records</h3>
+<pre><code class="py">import mysql.connector
+con = mysql.connector.connect(host="localhost", user="root",
+                              password="tiger", database="company")
+cur = con.cursor()
+cur.execute("SELECT * FROM emp WHERE salary > %s", (50000,))
+for row in cur.fetchall():
+    print(row)
+con.close()</code></pre>
+
+  <h3>Add a record</h3>
+<pre><code class="py">q = "INSERT INTO emp VALUES (%s, %s, %s)"
+cur.execute(q, (104, "Divya", 58000))
+con.commit()</code></pre>
+  <div class="note mistake"><b>Common mistake</b>Leaving out <code>con.commit()</code> after INSERT, UPDATE or DELETE. The program runs without an error, but the change is not saved.</div>
+
+  <h3>What each fetch returns</h3>
+  <div class="table"><table>
+    <tr><th>Method</th><th>Returns</th><th>When no rows are left</th></tr>
+    <tr><td><code>fetchone()</code></td><td>One row, as a tuple</td><td><code>None</code></td></tr>
+    <tr><td><code>fetchall()</code></td><td>All remaining rows, as a list of tuples</td><td><code>[]</code></td></tr>
+  </table></div>
+  <div class="note concept"><b>Concept</b><code>rowcount</code> is a property, not a method. Write <code>cur.rowcount</code> without brackets.</div>
+</article>
+
+<div class="quizband" id="practice"><div class="wrap">
+  <h2>Practice quiz</h2>
+  <p>Answer without running the code. Each question gives an explanation once you check it.</p>
+  <div id="quiz"></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><a href="../index.html">Back to all posts</a><p>Heartfulness International School, Omega Branch (Chennai – 600 128). Computer Science 083, 2026–2027.</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../quizzes/stacks-mysql.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>

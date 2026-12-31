@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Functions and exceptions: follow the control | Dry Run</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="../index.html">&gt;&gt;&gt; Dry Run</a>
+  <nav aria-label="Posts">
+    <a href="xi-revision.html">XI revision</a>
+    <a href="functions-exceptions.html" aria-current="page">Functions</a>
+    <a href="file-handling.html">Files</a>
+    <a href="stacks-mysql.html">Stacks and MySQL</a>
+  </nav>
+</div></header>
+
+<main>
+<article class="wrap">
+  <h1>Functions and exceptions: follow the control</h1>
+  <p class="lead">Most output questions here ask one thing: which line runs next?</p>
+  <p class="meta">31 December 2026. <a href="#practice">Go straight to the quiz</a></p>
+
+  <h2>Trace a function call</h2>
+  <p>Number the lines in the order they run.</p>
+<pre><code class="py">def bill(price, qty=1):
+    total = price * qty
+    return total
+
+print("Start")
+amount = bill(50, 3)
+print(amount)</code></pre>
+  <details><summary>Show the order</summary>
+    <p>Python reads the <code>def</code> line but does not run the body. It prints Start, calls <code>bill</code>, runs the two lines in the body, then returns 150 to <code>amount</code> and prints it.</p>
+  </details>
+  <div class="table"><table>
+    <tr><th>Term</th><th>Meaning</th><th>In the example</th></tr>
+    <tr><td>Parameter</td><td>Name in the <code>def</code> line</td><td><code>price</code>, <code>qty</code></td></tr>
+    <tr><td>Argument</td><td>Value sent in the call</td><td><code>50</code>, <code>3</code></td></tr>
+    <tr><td>Default parameter</td><td>Used when no value is sent</td><td><code>qty=1</code></td></tr>
+  </table></div>
+  <div class="note mistake"><b>Common mistake</b>Writing <code>def bill(qty=1, price):</code>. Parameters with defaults must come last.</div>
+
+  <h2>Returning more than one value</h2>
+<pre><code class="py">def result(m1, m2):
+    return m1 + m2, (m1 + m2) / 2
+
+total, avg = result(80, 90)
+print(total, avg)</code></pre>
+<pre class="out">170 85.0</pre>
+  <div class="note concept"><b>Concept</b>The two values come back together as a tuple. You can store them in two variables, as above, or in one.</div>
+
+  <h2>Local or global?</h2>
+<pre><code class="py">x = 5
+def test():
+    x = 20         # a new local variable
+    print(x)
+test()
+print(x)</code></pre>
+<pre class="out">20
+5</pre>
+  <p>Assigning to a name inside a function creates a local variable. To change the outside one, write <code>global x</code> first.</p>
+  <div class="note tip"><b>Exam tip</b>Look for the word <code>global</code> before you trace anything. It decides the final value.</div>
+
+  <h2>When something goes wrong</h2>
+  <p>A user types <code>zero</code> or <code>0</code>. How do we stop the program from crashing?</p>
+<pre><code class="py">try:
+    n = int(input("Enter a number: "))
+    print(100 / n)
+except ValueError:
+    print("Please type digits only")
+except ZeroDivisionError:
+    print("Zero is not allowed")
+finally:
+    print("Thank you")</code></pre>
+  <div class="table"><table>
+    <tr><th>Input</th><th>Output</th></tr>
+    <tr><td><code>4</code></td><td>25.0, then Thank you</td></tr>
+    <tr><td><code>zero</code></td><td>Please type digits only, then Thank you</td></tr>
+    <tr><td><code>0</code></td><td>Zero is not allowed, then Thank you</td></tr>
+  </table></div>
+  <div class="note good"><b>Correct pattern</b>Once an error occurs, the remaining lines of <code>try</code> are skipped. <code>finally</code> runs every time.</div>
+</article>
+
+<div class="quizband" id="practice"><div class="wrap">
+  <h2>Practice quiz</h2>
+  <p>Answer without running the code. Each question gives an explanation once you check it.</p>
+  <div id="quiz"></div>
+</div></div>
+</main>
+
+<footer><div class="wrap"><a href="file-handling.html">Next: Text, binary and CSV files</a><p>Heartfulness International School, Omega Branch (Chennai – 600 128). Computer Science 083, 2026–2027.</p></div></footer>
+<script src="../assets/config.js"></script>
+<script src="../quizzes/functions-exceptions.js"></script>
+<script src="../assets/quiz.js"></script>
+</body>
+</html>
