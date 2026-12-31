@@ -2,7 +2,7 @@
 window.BLOG_CONFIG = {
   // Paste your Google Apps Script web app link between the quotes to collect scores.
   // Leave it empty and the quizzes work as self-practice only.
-  SCORE_URL: "",
+  SCORE_URL: "https://script.google.com/macros/s/AKfycbymfTexIAiTXYAiijQk5rt4sORBVYXYtlRJiPzYlDZq8VYfimgkxAPmblAzCUnkeIH4/exec",
 
   // Choices in the "Section" list when a student sends a score.
   SECTIONS: ["XII A", "XII B", "XII C", "XII KCC JEE A", "XII KCC JEE B"],
